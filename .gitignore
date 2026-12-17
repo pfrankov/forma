@@ -1,0 +1,21 @@
+/target/
+/node_modules/
+.DS_Store
+__pycache__/
+.ruff_cache/
+
+# Local notebooks, listening editions and workspace settings
+/.impeccable/
+/AGENTS.md
+/DESIGN.md
+/PRODUCT.md
+*.local.md
+/docs/almanac/
+/docs/sound.md
+/scripts/reader/
+/scripts/almanac.py
+/scripts/phrases.py
+/scripts/compare-writers.py
+/tests/almanac.test.js
+/tests/reader.mjs
+/tests/phrases.mjs

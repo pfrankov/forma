@@ -1,0 +1,54 @@
+Форма · Звуки режима «Пульс»
+
+Партитуры, ритмы, аккорды и переходы создаёт «Форма». В «Пульсе» работают голоса прямого синтеза и отдельные ноты и удары из следующих записей. Оригинальные записи обработаны для работы в сэмплере. Музыкальные треки сторонних исполнителей и готовые музыкальные петли в поставку не входят.
+
+Wurlitzer EP200 Electric Piano v1.1, 16 мая 1999 года
+Записи Greg Sullivan, подготовка исходного набора FLAC и карты SFZ — kinwie.
+https://github.com/sfzinstruments/GregSullivan.E-Pianos/tree/8c3e581acda3594b553948ff0222d4f84a698376
+Creative Commons Attribution 3.0 Unported · https://creativecommons.org/licenses/by/3.0/
+В «Форме» выбраны отдельные ноты разной динамики. Изменены продолжительность, уровень, частота дискретизации, огибающие, фильтрация и строй. Исполнение и эффекты «Формы» самостоятельные.
+
+TR-909 JGB pack
+Записи Janne G:son Berg, подготовка и публикация altemark, Freesound, pack 1643, бочки 26486 и 26493, обод 26670, малый 26674 и 26689, хлопок из набора 26552 и 26566.
+https://freesound.org/people/altemark/packs/1643/
+Creative Commons Attribution 4.0 International · https://creativecommons.org/licenses/by/4.0/
+Использована обработанная копия 5up-okamura из MMLisp, 22,05 кГц, с сокращением хвоста и ограничением уровня.
+https://github.com/5up-okamura/mmlisp/tree/cd09e48a92b1b7055a3f0f10102bec8c9aac7769/presets/tr909
+Дополнительные изменения в «Форме» — обработка низа, уровня, высоты и огибающей, ограничение высоких частот и насыщение.
+
+Roland TR-808 Rhythm Composer Sound Sample Set 1.0.0, 1994
+Записи Michael Fischer of Technopolis. Отдельные удары бочки, малого барабана, хэта, хлопка, обода, тома, конги, маракаса и клавеса. Комплект TidalCycles предоставлен под CC0 1.0. В оригинальном описании автор называет набор свободно доступным. Отметка CC0 относится к публикации в репозитории.
+https://github.com/tidalcycles/sounds-tr808-fischer/tree/85fbecf1bec32553395625ea659e2a56dfd7c0e1
+
+Versilian Community Sample Library · Versilian Studios LLC
+Yamaha TX81Z, конга, клавес, шейкеры, хлопки и хэты, включая закрытие педалью и открытую тарелку. Большие и рамочные барабаны, бонго, деревянные щелевые барабаны, удары малого барабана без пружин. Маримба, рояль Kawai, народная арфа, тенор-саксофон в двух динамиках. CC0 1.0.
+https://github.com/sgossner/VCSL/tree/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e
+
+Versilian Studios Chamber Orchestra 2 Community Edition · Versilian Studios
+Sam Gossner (Versilian Studios) и Simon Dalzell (Ivy Audio), монтаж Elan Hickler (Soundemote). Труба с сурдиной Harmon. Отдельные ноты двух уровней динамики, обработанные для сэмплера «Формы». CC0 1.0.
+https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e
+
+Caveman Cosmonaut · Karoryfer Lecolds, 2019
+Отдельные ноты органа Unitra B-11. Регистры flutes, clarinet, trombone, violin, bass 8, bass 16_1 и bass all. CC0 1.0.
+https://github.com/sfzinstruments/karoryfer.caveman-cosmonaut/tree/9de9bcfcbc6d2b20bea5c1116cd07a310febc339
+
+Swagbass · Karoryfer Lecolds, 2014
+Исполнение и карта нот — D. Smolken. Бас-гитара Ibanez BTB-400QM, плоская обмотка, прямая запись. Взяты отдельные щипки разной силы и разные дубли. Применены обрезка, фильтрация, коррекция строя и уровня. CC0 1.0.
+https://github.com/sfzinstruments/karoryfer.swagbass/tree/9d10fcae71af1975988ddecd5af1c95d372c7355
+
+Black And Green Guitars · Karoryfer Samples
+Записи Brian Wood. Отдельные ноты чёрной Höfner Club с двумя уровнями атаки и зелёной Gretsch Anniversary с естественным затуханием. CC0 1.0.
+https://github.com/sfzinstruments/karoryfer.black-and-green-guitars/tree/b3b3249d37dc977a1a297bd2dc053e6d9b6b805c
+
+Sneakybass · Karoryfer Samples
+Тихое пиццикато на контрабасе. За основу для транспонирования взята звучащая высота. CC0 1.0.
+https://github.com/sfzinstruments/karoryfer.sneakybass/tree/cc1a67e5c913678b85eaad1a3b5cb180d3be3e2d
+
+Meta Piano · Meta Open Sound
+Отдельные ноты фортепиано с фетровым модератором, уровни нажатия 2 и 4. CC0 1.0.
+https://github.com/facebookincubator/Meta-open-sound/tree/514c926efecdb3c7812bf00eedf8e5c8d61dd681/systems/instruments/meta-piano
+
+Новые записи в «Форме» сведены в моно, укорочены, выровнены по уровню и отфильтрованы. Высота, атака, панорама и отпускание назначаются при игре.
+
+CC0 1.0 · https://creativecommons.org/publicdomain/zero/1.0/
+Исходные ссылки, контрольные суммы отдельных записей и параметры обработки приведены в engine/bank/sources.json проекта. Подготовка банка выполняется в scripts/bank.py. Лицензии исходных записей не обозначают поддержку «Формы» их авторами.

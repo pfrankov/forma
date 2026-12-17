@@ -1,0 +1,8 @@
+[package]
+name = "forma-synth"
+version.workspace = true
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]

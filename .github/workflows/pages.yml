@@ -1,0 +1,73 @@
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    outputs:
+      wasm: ${{ steps.site.outputs.wasm }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify release and sources
+        run: |
+          python3 scripts/release.py check
+          python3 -m unittest discover -s scripts -p 'test_bank.py'
+          python3 -m unittest discover -s scripts -p 'test_release.py'
+      - name: Build and check player
+        id: site
+        env:
+          RUSTUP_TOOLCHAIN: 1.100.1
+        run: |
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --target wasm32-unknown-unknown
+          python3 scripts/pages.py --revision "$GITHUB_SHA"
+          node --test tests/player.test.js tests/modes.test.js
+          cargo test --locked --release -p forma-synth published_dub_comparison_matches_every_scheduled_note
+          echo "wasm=$(sha256sum target/pages/forma.wasm | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: target/pages
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Verify public page and synthesizer
+        env:
+          SITE: ${{ steps.deployment.outputs.page_url }}
+          WASM: ${{ needs.build.outputs.wasm }}
+        run: |
+          for attempt in {1..8}; do
+            if curl -fsSL --max-time 12 "${SITE%/}/?v=$GITHUB_SHA" -o index.html &&
+               grep -Fq "name=\"forma-revision\" content=\"$GITHUB_SHA\"" index.html; then
+              curl -fsSL --retry 2 --max-time 45 "${SITE%/}/forma.wasm?v=$GITHUB_SHA" -o forma.wasm
+              echo "$WASM  forma.wasm" | sha256sum -c -
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Published HTML did not report this revision" >&2
+          exit 1
