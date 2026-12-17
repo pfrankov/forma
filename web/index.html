@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src-attr 'unsafe-inline'; object-src 'none'; base-uri 'none'; script-src 'self' 'wasm-unsafe-eval'; form-action 'none'">
+<meta name="description" content="Генеративная музыка для сосредоточения, медитации и сна. Четыре звуковых мира, которые развиваются в реальном времени прямо в браузере.">
+<meta name="theme-color" content="#100e10">
+<title>Форма — генеративная музыка</title>
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./inspector.css">
+</head>
+<body data-mode="0">
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="meditate" viewBox="0 0 24 24"><path d="M12 19c-7-4-3.8-11.6 0-15 3.8 3.4 7 11 0 15ZM7.7 11C6 10 4 9.6 2 9.5 2.4 16 6 20 12 19c6 1 9.6-3 10-9.5-2 .1-4 .5-5.7 1.5"/></symbol>
+  <symbol id="sleep" viewBox="0 0 24 24"><path d="M20.8 14.3A9 9 0 0 1 9.7 3.2a9 9 0 1 0 11.1 11.1Z"/><path d="M17 3.5v5M14.5 6h5"/></symbol>
+  <symbol id="pulse" viewBox="0 0 24 24"><path d="M2 13h4l3-9 5 16 3-9 1 2h4"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="neon" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 16 0M2 12h20M5 16h14M8 20h8"/></symbol>
+  <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+  <symbol id="timer" viewBox="0 0 24 24"><circle cx="12" cy="13.6" r="8.3"/><path d="M12 9v5l3.2 1.9M9.6 2h4.8M18.2 7.5l1.6-1.6"/></symbol>
+  <symbol id="new" viewBox="0 0 24 24"><path d="M3 7h2c5 0 7 10 12 10h4m-3.7-3.7L21 17l-3.7 3.7M3 17h2q2 0 4-2.5m6-8Q16 6 17 6h4m-3.7-3.7L21 6l-3.7 3.7M13.5 8l1.6-1.5"/></symbol>
+  <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Zm12.7-.7a5.2 5.2 0 0 1 0 7.4M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+  <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Zm13 .6 5 5m-5 0 5-5"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><path d="M3 5h4m6 0h8M3 12h8m5 0h3M5 19h2m4 0h10" stroke-width="2.6"/></symbol>
+  <symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+  <symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+  <symbol id="restore" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></symbol>
+  <symbol id="sunset" viewBox="0 0 24 24"><path d="M2 16h20M5 20h14M6 16a6 6 0 0 1 12 0M12 3v3M3.6 7.5l2 2m14.8-2-2 2M2 12h1m18 0h1"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.9q0-3.4 3-1.7l12 7.1q3 1.7 0 3.4L9 20.8q-3 1.7-3-1.7Z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 5q0-2 2-2h1q2 0 2 2v14q0 2-2 2H7q-2 0-2-2ZM14 5q0-2 2-2h1q2 0 2 2v14q0 2-2 2h-1q-2 0-2-2Z"/></symbol>
+  <symbol id="analyze" viewBox="0 0 24 24"><path d="M3 6h5m4 0h4m-5 6h10M4 18h3m4 0h4M8.5 3v6M6 9v6"/></symbol>
+  <symbol id="arrow-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="arrow-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="freeze" viewBox="0 0 24 24"><path d="M9 3H4a1 1 0 0 0-1 1v5m12-6h5a1 1 0 0 1 1 1v5M3 15v5a1 1 0 0 0 1 1h5m6 0h5a1 1 0 0 0 1-1v-5M10 9v6m4-6v6"/></symbol>
+  <symbol id="follow" viewBox="0 0 24 24"><path d="m5 6 7 6-7 6m8-12 7 6-7 6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+</svg>
+
+<main id="player">
+  <header>
+    <div class="brand"><svg viewBox="0 0 40 36" aria-hidden="true"><g transform="rotate(25 20 18)" stroke-width="2.1"><ellipse cx="13" cy="18" rx="7" ry="14"/><ellipse cx="20" cy="18" rx="7" ry="17"/><ellipse cx="27" cy="18" rx="7" ry="14"/></g></svg>форма</div>
+    <div class="modes" role="group" aria-label="Режим">
+      <button data-scene="0" aria-pressed="true"><svg><use href="#meditate"/></svg>Медитация</button>
+      <button data-scene="1" aria-pressed="false"><svg><use href="#sleep"/></svg>Сон</button>
+      <button data-scene="2" aria-pressed="false"><svg><use href="#pulse"/></svg>Пульс</button>
+      <button data-scene="3" aria-pressed="false"><svg><use href="#neon"/></svg>Неон</button>
+      <button id="library" popovertarget="library-panel" aria-label="Мои режимы" title="Мои режимы" aria-expanded="false"><svg><use href="#plus"/></svg></button>
+    </div>
+    <div class="right">
+      <button id="inspect" title="Разбор генератора (D)" aria-haspopup="dialog" aria-label="Разбор генератора" aria-keyshortcuts="D"><svg><use href="#analyze"/></svg><span>Разбор</span></button>
+      <button id="clock" popovertarget="context-panel" aria-label="Влияние времени суток" aria-expanded="false"><svg><use href="#sunset"/></svg><time></time></button>
+      <button id="fullscreen" class="icon" aria-label="На весь экран"><svg><use href="#full"/></svg></button>
+    </div>
+  </header>
+  <div class="stage">
+    <div class="shape" aria-hidden="true"></div>
+    <div id="notice" role="status"></div>
+  </div>
+  <div class="now">
+    <h1>Медитация</h1>
+    <div class="status"><span id="mood">Плавные волны</span><span id="detail">Свободный темп</span></div>
+  </div>
+  <footer>
+    <div class="loud">
+      <button class="icon" id="speaker" aria-label="Выключить звук"><svg><use href="#volume"/></svg></button>
+      <input type="range" min="0" max="100" value="45" id="level" aria-label="Громкость">
+    </div>
+    <div class="transport">
+      <button id="duration" popovertarget="time-panel" class="round" aria-label="Таймер" aria-expanded="false"><svg><use href="#timer"/></svg><span id="remaining"></span></button>
+      <button id="start" aria-label="Воспроизвести"><svg><use href="#play"/></svg></button>
+      <button id="variation" class="round" aria-label="Новая вариация"><svg><use href="#new"/></svg></button>
+    </div>
+    <button id="sheet" hidden popovertarget="score-panel" aria-expanded="false"><svg><use href="#grid"/></svg>Партитура</button>
+    <button id="settings" popovertarget="sound-panel" aria-expanded="false"><svg><use href="#tune"/></svg>Звучание</button>
+  </footer>
+</main>
+<dialog id="inspector" aria-labelledby="inspect-title">
+  <div class="inspect-shell">
+    <div class="inspect-tools">
+      <div class="inspect-title">
+        <svg aria-hidden="true"><use href="#analyze"/></svg>
+        <h2 id="inspect-title" tabindex="-1" autofocus>Разбор</h2>
+        <span id="inspect-mode"></span>
+      </div>
+      <div class="inspect-player">
+        <button class="inspect-control" id="inspect-play"><svg><use href="#play"/></svg><span></span></button>
+        <button class="inspect-control" id="inspect-freeze" aria-keyshortcuts="F"><svg><use href="#freeze"/></svg><span>Заморозить схему</span></button>
+        <button id="inspect-close" class="icon" aria-label="Закрыть разбор" title="Закрыть разбор (Esc)"><svg><use href="#close"/></svg></button>
+      </div>
+    </div>
+    <div class="inspect-wait" role="status" id="inspect-wait">
+      <span>Собираем первый такт…</span><button class="inspect-control" id="inspect-retry" hidden>Повторить</button>
+    </div>
+    <div id="inspect-data" hidden>
+      <div class="inspect-main">
+        <div class="inspect-time">
+          <div class="inspect-state">
+            <div id="inspect-scale" role="group" aria-label="Масштаб разбора">
+              <button id="show-bar" aria-pressed="true" aria-controls="inspect-grid">Такт</button>
+              <button id="show-map" aria-pressed="false" aria-controls="composition">Композиция</button>
+            </div>
+            <span class="inspect-status"><span id="inspect-state"></span> <span id="inspect-clock"></span></span>
+            <button id="inspect-save" title="Скачать снимок в JSON" aria-label="Скачать снимок разбора в JSON"><svg><use href="#save"/></svg>Снимок</button>
+          </div>
+          <section id="composition" aria-label="Карта композиции" hidden>
+            <div class="map-heading">
+              <h3 id="map-title"></h3>
+              <span id="map-span"></span>
+            </div>
+            <div class="map-legend"><b>Напряжение фразы</b><span id="map-history"></span><span>План</span></div>
+            <div id="map-plot" role="slider" tabindex="0" aria-label="Такт композиции" aria-orientation="horizontal" aria-describedby="map-help"></div>
+            <button id="map-disclose" aria-expanded="false" aria-controls="map-parts"><span></span><span>Разделы<svg><use href="#arrow-next"/></svg></span></button>
+            <div class="map-sections" id="map-parts" role="group" aria-label="Разделы композиции"></div>
+            <p id="map-help">Высота линии показывает напряжение фразы. Выберите такт на графике или перейдите к началу раздела.</p>
+          </section>
+          <div class="inspect-bar">
+            <div class="bar-step">
+              <button id="bar-back" aria-label="Предыдущий такт" title="Предыдущий такт"><svg><use href="#arrow-back"/></svg></button>
+              <h3 id="inspect-bar"></h3>
+              <button id="bar-next" aria-label="Следующий такт" title="Следующий такт"><svg><use href="#arrow-next"/></svg></button>
+            </div>
+            <span id="inspect-section"></span>
+            <span id="inspect-tempo"></span>
+          </div>
+          <div id="quick-choice" hidden></div>
+          <div id="inspect-grid" role="grid" aria-label="Партии по шагам" aria-describedby="grid-hint"></div>
+          <div id="beat-detail" role="group" aria-label="Шаги выбранной доли">
+            <button id="beat-back" aria-label="Предыдущая доля"><svg><use href="#arrow-back"/></svg></button>
+            <div id="beat-steps"></div>
+            <button id="beat-next" aria-label="Следующая доля"><svg><use href="#arrow-next"/></svg></button>
+          </div>
+          <div class="score-key" aria-hidden="true">
+            <span data-mark="actual"></span><span data-mark="plan">В плане</span><span data-mark="forecast">Прогноз</span><span data-mark="held">Длина по плану</span>
+          </div>
+          <p id="grid-hint">Выберите ноту или паузу, чтобы зафиксировать схему. Музыка продолжит играть.</p>
+          <div id="routing" hidden></div>
+          <div class="journey" id="journey">
+            <button id="bar-change"><span id="change-title"></span><svg><use href="#arrow-next"/></svg></button>
+            <p id="change-summary"></p>
+          </div>
+        </div>
+        <section id="composition-panel" aria-label="Решения в композиции" hidden>
+           <div class="map-nav">
+             <span id="map-state"></span>
+             <button id="map-prev" aria-label="На такт назад"><svg><use href="#arrow-back"/></svg></button>
+             <button id="map-next" aria-label="На такт вперёд"><svg><use href="#arrow-next"/></svg></button>
+           </div>
+           <div id="map-details"></div>
+           <p id="map-progress" role="status" hidden></p>
+        </section>
+        <div class="inspect-detail">
+          <div class="inspect-tabs" role="tablist" aria-label="Что разобрать">
+            <button role="tab" id="tab-choice" aria-selected="true" aria-controls="inspect-report">Выбор</button>
+            <button role="tab" id="tab-form" aria-selected="false" tabindex="-1" aria-controls="inspect-report">Форма</button>
+            <button role="tab" id="tab-signal" aria-selected="false" tabindex="-1" aria-controls="inspect-report">Путь звука</button>
+          </div>
+          <div class="choice-nav">
+            <span id="inspect-step"></span>
+            <button id="attack-back" aria-label="Предыдущее событие" title="Предыдущее событие"><svg><use href="#arrow-back"/></svg></button>
+            <button id="attack-next" aria-label="Следующее событие" title="Следующее событие"><svg><use href="#arrow-next"/></svg></button>
+          </div>
+          <div id="inspect-report" role="tabpanel" aria-labelledby="tab-choice"></div>
+        </div>
+      </div>
+      <div class="inspect-foot">
+        <span id="inspect-seed"></span>
+        <span id="inspect-keys">Стрелки выбирают шаг и партию. F фиксирует схему. Esc закрывает разбор.</span>
+      </div>
+    </div>
+  </div>
+</dialog>
+<section id="score-panel" class="panel" popover aria-labelledby="score-title">
+  <div class="panel-head"><h2 id="score-title">Партитура</h2><button class="icon close" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
+  <div id="score-music" hidden>
+    <div id="score-lines" role="list" aria-label="Вступления партий по шестнадцатым долям"></div>
+    <p class="hint" id="score-explainer">Один такт, четыре доли. Цветом отмечено начало каждого звука.</p>
+  </div>
+  <p class="hint" id="score-invite">Включите музыку, чтобы увидеть, как партии складываются в общий ритм.</p>
+  <div class="score-bottom">
+    <span id="bar-number"></span>
+    <button type="button" id="sheet-inspect" aria-haspopup="dialog">Разбор</button>
+    <button type="button" id="sheet-play"><svg><use href="#play"/></svg><span>Воспроизвести</span></button>
+  </div>
+</section>
+<section id="library-panel" class="panel" popover aria-labelledby="library-title">
+  <div class="panel-head">
+    <h2 id="library-title">Мои режимы</h2>
+    <button class="icon close" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
+  </div>
+  <div id="collection">
+    <div class="current-mode">
+      <div><span class="eyebrow">Выбран</span><strong id="source"></strong></div>
+      <button id="download" type="button" class="pill"><svg><use href="#save"/></svg>Скачать</button>
+    </div>
+    <div class="library-actions">
+      <button id="create" type="button" class="primary"><svg><use href="#plus"/></svg>Создать режим</button>
+      <button id="import" type="button" class="pill">Из файла</button>
+      <input hidden id="import-file" type="file" accept=".json,application/json" aria-label="Выбрать файл режима">
+    </div>
+    <div id="collection-list" role="group" aria-label="Добавленные режимы"></div>
+    <p class="hint" id="empty-library">Сохраните свои настройки отдельным режимом или добавьте файл .forma.json.</p>
+  </div>
+  <form id="editor" hidden>
+    <span class="hint" id="editor-base"></span>
+    <label>Название<input id="mode-name" maxlength="28" required autocomplete="off" placeholder="Мой режим"></label>
+    <label class="inline">Темп, уд/мин<input type="number" id="pace" required inputmode="numeric"></label>
+    <div id="sequence">
+      <div class="eyebrow">Порядок стилей</div>
+      <div id="styles" role="group" aria-label="Добавить или убрать стиль"></div>
+      <p class="hint">Нажмите на стиль, чтобы убрать его или добавить в конец сета.</p>
+      <label class="inline">Длина трека<select id="phrase">
+        <option value="32">32 такта</option><option value="48">48 тактов</option><option value="64">64 такта</option><option value="96">96 тактов</option><option value="128">128 тактов</option>
+      </select></label>
+      <label class="inline">Переход<select id="fade"><option value="4">4 такта</option><option value="8">8 тактов</option><option value="16">16 тактов</option></select></label>
+      <p class="hint" id="set-duration"></p>
+    </div>
+    <div class="library-actions">
+      <button class="primary" type="submit">Сохранить режим</button><button id="cancel-mode" class="pill" type="button">Отмена</button>
+    </div>
+  </form>
+  <p id="library-error" role="alert" hidden></p>
+</section>
+<section id="sound-panel" class="panel" popover aria-labelledby="sound-title">
+  <div class="panel-head"><h2 id="sound-title">Звучание</h2><button id="layer-play" class="icon" hidden aria-label="Воспроизвести в микшере"><svg><use href="#play"/></svg></button><button class="icon close" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
+  <p class="hint" id="sound-hint"></p>
+  <div class="groups" role="group" aria-label="Параметры звука">
+    <button aria-pressed="true">Характер</button><button aria-pressed="false">Тембр</button><button aria-pressed="false">Сцена</button><button aria-pressed="false">Слои</button>
+  </div>
+  <div class="inspect" hidden>
+    <button id="instruments" aria-label="К списку инструментов"><span aria-hidden="true"></span>Слои</button>
+    <button id="one" aria-pressed="false">Соло</button>
+  </div>
+  <div id="sliders"></div>
+  <div class="mix-actions">
+    <button class="reset" id="direct" aria-pressed="false" title="Сравнить без расстояния, отражений и шлейфа" hidden>Без сцены</button>
+    <button class="reset" id="reset">Вернуть исходное звучание</button>
+  </div>
+</section>
+<section id="time-panel" class="panel" popover aria-labelledby="timer-title">
+  <div class="panel-head"><h2 id="timer-title">Таймер</h2><button class="icon close" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
+  <p class="hint" id="timer-description">В конце музыка плавно стихнет. На паузе отсчёт остановится.</p>
+  <div class="durations" role="group" aria-label="Время до остановки">
+    <button value="10">10 мин</button><button value="15">15 мин</button><button value="25">25 мин</button>
+    <button value="30">30 мин</button><button value="45">45 мин</button><button value="60">1 час</button>
+  </div>
+  <form id="custom"><label for="minutes">Другой интервал</label><div><input type="number" id="minutes" min="1" max="720" required inputmode="numeric" placeholder="мин"><button>Задать</button></div></form>
+  <button id="clear" class="reset">Без таймера</button>
+</section>
+<section id="context-panel" class="panel" popover aria-labelledby="context-title">
+  <div class="panel-head"><h2 id="context-title">Сейчас</h2><button class="icon close" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
+  <div class="setting"><label for="adaptive">Учитывать время суток</label><input type="checkbox" id="adaptive" role="switch"></div>
+  <p class="hint" id="context-description"></p>
+  <div id="nature-setting" hidden>
+    <div class="setting"><label for="nature">Звуки природы</label><input type="checkbox" id="nature" role="switch" aria-describedby="nature-description"></div>
+    <p class="hint" id="nature-description"></p>
+  </div>
+  <div class="setting"><label for="movement">Движение формы</label><input type="checkbox" id="movement" role="switch"></div>
+  <p class="hint">Рисунок меняется вместе со звуком.</p>
+  <div class="info"><span>Время сеанса</span><span id="elapsed">00:00</span></div>
+  <p class="hint">Музыка создаётся на этом устройстве. Настройки хранятся в браузере.</p>
+  <p class="hint"><a href="./credits.txt" target="_blank" rel="noopener">Источники звуков «Пульса»</a></p>
+</section>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

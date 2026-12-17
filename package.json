@@ -1,0 +1,12 @@
+{
+  "name": "forma-offline-checks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "devDependencies": {
+    "playwright": "1.61.0",
+    "axe-core": "4.11.1"
+  }
+}
